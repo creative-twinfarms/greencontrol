@@ -54,7 +54,7 @@ const expiredSeedEvent: FumigationEvent = {
   recordName: "Fumigación #0",
   date: new Date(2026, 2, 8),
   time: "08:30",
-  sector: "Mango Norte",
+  sector: "123456",
   product: "Tratamiento preventivo",
   responsible: "Equipo de campo",
   notes: "Registro de ejemplo vencido para validar descarga historica.",
@@ -80,6 +80,7 @@ function parseStoredEvents(): FumigationEvent[] {
     const events = parsedEvents.map((event) => ({
       ...event,
       recordName: event.id === expiredSeedEvent.id ? expiredSeedEvent.recordName : event.recordName,
+      sector: event.id === expiredSeedEvent.id ? expiredSeedEvent.sector : event.sector,
       date: new Date(event.date),
     }));
     return events.some((event) => event.id === expiredSeedEvent.id) ? events : [expiredSeedEvent, ...events];
@@ -189,7 +190,7 @@ export default function FumigacionPage() {
     setCurrentMonth(startOfMonth(event.date));
     setForm({
       time: event.time,
-      sector: event.sector === "Sector sin definir" ? "" : event.sector,
+      sector: event.sector === "Contenedor sin definir" ? "" : event.sector,
       product: event.product === "Producto sin definir" ? "" : event.product,
       responsible: event.responsible === "Responsable sin definir" ? "" : event.responsible,
       notes: event.notes,
@@ -209,7 +210,7 @@ export default function FumigacionPage() {
                 ...currentEvent,
                 date: selectedDay,
                 time: form.time,
-                sector: form.sector || "Sector sin definir",
+                sector: form.sector || "Contenedor sin definir",
                 product: form.product || "Producto sin definir",
                 responsible: form.responsible || "Responsable sin definir",
                 notes: form.notes,
@@ -228,7 +229,7 @@ export default function FumigacionPage() {
       recordName,
       date: selectedDay,
       time: form.time,
-      sector: form.sector || "Sector sin definir",
+      sector: form.sector || "Contenedor sin definir",
       product: form.product || "Producto sin definir",
       responsible: form.responsible || "Responsable sin definir",
       notes: form.notes,
@@ -515,12 +516,12 @@ export default function FumigacionPage() {
               <label className="flex flex-col gap-[6px]">
                 <span className="flex items-center gap-[6px] font-['Poppins:Medium',sans-serif] text-[12px] text-[#637381]">
                   <MapPin className="h-[15px] w-[15px]" />
-                  Lote o sector
+                  Numero de Contenedor
                 </span>
                 <input
                   value={form.sector}
                   onChange={(event) => setForm((value) => ({ ...value, sector: event.target.value }))}
-                  placeholder="Ej. Mango Norte"
+                  placeholder="Ej. 123456"
                   className="h-[40px] rounded-[6px] border border-[#dfe3e8] px-[10px] font-['Poppins:Regular',sans-serif] text-[13px] outline-none focus:border-[#00512f]"
                 />
               </label>
@@ -584,7 +585,7 @@ export default function FumigacionPage() {
                 className="flex h-[38px] items-center gap-[8px] rounded-[4px] bg-[#00512f] px-[14px] font-['Poppins:Medium',sans-serif] text-[13px] text-white transition-colors hover:bg-[#006d3f]"
               >
                 <CheckCircle2 className="h-[17px] w-[17px]" />
-                {editingEventId ? "Guardar cambios" : "Guardar cita"}
+                {editingEventId ? "Guardar cambios" : "Agendar Cita"}
               </button>
             </div>
           </form>

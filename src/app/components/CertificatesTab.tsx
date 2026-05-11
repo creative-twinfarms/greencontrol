@@ -58,7 +58,7 @@ const expiredSeedRecord: FumigationRecord = {
   recordName: "Fumigación #0",
   date: new Date(2026, 2, 8).toISOString(),
   time: "08:30",
-  sector: "Mango Norte",
+  sector: "123456",
   product: "Tratamiento preventivo",
   responsible: "Equipo de campo",
   notes: "Registro de ejemplo vencido para validar descarga historica.",
@@ -117,6 +117,7 @@ function parseFumigationRecords(): FumigationRecord[] {
     const records = (JSON.parse(rawRecords) as FumigationRecord[]).map((record) => ({
       ...record,
       recordName: record.id === expiredSeedRecord.id ? expiredSeedRecord.recordName : record.recordName,
+      sector: record.id === expiredSeedRecord.id ? expiredSeedRecord.sector : record.sector,
     }));
     return records.some((record) => record.id === expiredSeedRecord.id) ? records : [expiredSeedRecord, ...records];
   } catch {
